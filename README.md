@@ -30,9 +30,9 @@ HeyMetra is one server over all of them. Spend, traffic, store and revenue answe
 Two consequences worth knowing before you read further:
 
 - **The model is yours.** HeyMetra has no chat interface and buys no inference. Your assistant calls our tools using the subscription you already have, which is why a seat costs what it costs.
-- **The tool list is yours too.** A workspace sees tools for the accounts it has connected and nothing else. There is no fixed catalogue of 62 tools sitting in your assistant's context — only the ones that can actually answer.
+- **The tool list is yours too.** A workspace sees tools for the accounts it has connected and nothing else. There is no fixed catalogue of 58 tools sitting in your assistant's context — only the ones that can actually answer.
 
-Of those tools, **35 read and 27 write**. Every one of the 27 stops and asks a person first. See [Writes stop for a person](#writes-stop-for-a-person).
+Of those tools, **34 read and 24 write**. Your AI app asks you before any of the 24 runs. See [Writes run after your AI app asks you](#writes-run-after-your-ai-app-asks-you).
 
 ## Who it's for
 
@@ -168,24 +168,19 @@ Questions that need two accounts at once are the point:
 
 > Cut the budget on the campaign with the worst cost per purchase by 20%.
 
-The last one does not run. It comes back as a change for you to approve.
+The last one changes the account, so your AI app asks you before it runs.
 
-## Writes stop for a person
+## Writes run after your AI app asks you
 
-A tool that would change an account returns the proposed change instead of executing it. You approve it, and the payload you approved is the payload that runs — the model does not get to reconsider after the fact.
+A tool that changes an account is marked destructive, so clients such as Claude, ChatGPT and Cursor ask you before they call it. When you say yes, HeyMetra runs exactly the request you were shown, in that call. HeyMetra does not ask a second time, and it cannot undo a change afterwards.
 
-The bounds are values in code, not instructions in a prompt:
+The limits are checks in code, not instructions in a prompt:
 
-| Bound | Value |
+| Limit | Value |
 |---|---|
-| Budget change in one action | ±50% |
-| Absolute budget ceiling | 10,000 in the account's currency |
-| Campaigns touched by one action | 5 |
-| Account-changing writes per rolling day | 20 |
-| Messages sent per rolling day | 20, counted separately |
-| Approval expires after | 30 minutes |
-
-The last one matters more than it looks: an approval card left open overnight is a decision made against yesterday's numbers.
+| A connection you connected read-only | cannot change anything |
+| A viewer in the workspace | cannot change anything |
+| Messages sent per rolling day | 20 |
 
 What HeyMetra does not claim: no SOC 2, no ISO certification, no penetration test. [The security page](https://heymetra.com/security/) says so in those words, along with what is actually in place.
 
