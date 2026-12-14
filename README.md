@@ -64,9 +64,9 @@ npx add-mcp https://mcp.heymetra.com/mcp
 ### Or by hand
 
 <details>
-<summary><b>Claude</b> — Settings → Customize → Connectors → Add custom connector</summary>
+<summary><b>Claude</b> — <a href="https://claude.ai/directory/heymetra">claude.ai/directory/heymetra</a></summary>
 
-Anthropic calls a connected MCP server a *connector*. Add it from Claude's own settings. On Team and Enterprise plans, an owner adds the connector for the whole organization under Organization settings → Connectors, and each member then connects to it.
+HeyMetra is listed in Claude's Connectors Directory. Open [its page](https://claude.ai/directory/heymetra) and select **Connect to Claude**, or search for HeyMetra under Customize → Connectors. On Team and Enterprise plans, an owner adds HeyMetra for the whole organization under Organization settings → Connectors, and each member then connects with their own account.
 
 Full walkthrough: [heymetra.com/mcp/claude/](https://heymetra.com/mcp/claude/)
 </details>
@@ -102,7 +102,7 @@ Full walkthrough: [heymetra.com/mcp/perplexity/](https://heymetra.com/mcp/perple
 claude mcp add --transport http heymetra https://mcp.heymetra.com/mcp
 ```
 
-Or a `.mcp.json` in the project root. `/mcp` inside a session shows what connected.
+Then run `/mcp` in a session to sign in. If you connected HeyMetra in Claude and Claude Code is signed in with the same Claude account, it is already there, shown as `claude.ai HeyMetra` under `/mcp`.
 
 Full walkthrough: [heymetra.com/mcp/claude-code/](https://heymetra.com/mcp/claude-code/)
 </details>
